@@ -1,0 +1,489 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+    span.s2 {font: 12.0px '.New York'}
+    span.s3 {font: 12.0px 'Lucida Grande'}
+    span.s4 {font: 12.0px Menlo}
+    span.s5 {font: 12.0px 'Zapf Dingbats'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ru"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"&gt;</p>
+<p class="p1">&lt;title&gt;ZAMZAM&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">*{font-family:Arial,sans-serif;box-sizing:border-box}</p>
+<p class="p1">body{margin:0;background:#071a12;color:#fff}</p>
+<p class="p1">.hero{padding:28px 15px;text-align:center;background:linear-gradient(rgba(3,41,27,.72),rgba(3,41,27,.96)),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200') center/cover;border-bottom:3px solid #C9A227}</p>
+<p class="p1">h1{font-family:Georgia,serif;color:#E8C766;font-size:48px;margin:0;letter-spacing:4px}</p>
+<p class="p1">.sub{color:#FFE9A8;font-weight:bold;letter-spacing:5px}</p>
+<p class="p1">.wrap{max-width:620px;margin:auto;padding:14px}</p>
+<p class="p1">.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}</p>
+<p class="p1">button{border:none;border-radius:15px;padding:13px 3px;font-weight:bold;font-size:14px;cursor:pointer}</p>
+<p class="p1">.tab{background:#0B3D27;color:#FFE9A8;border:2px solid #C9A227}</p>
+<p class="p1">.tab.active{background:#25D366;color:#fff}</p>
+<p class="p1">.card{background:#0B3D27;border:2px solid #C9A227;border-radius:20px;padding:14px;margin:12px 0;text-align:center}</p>
+<p class="p1">.dish{display:flex;gap:12px;align-items:center;background:#FFFBEB;color:#222;border-radius:18px;padding:12px;margin:10px 0}</p>
+<p class="p1">.dish img{width:78px;height:78px;object-fit:cover;border-radius:14px}</p>
+<p class="p1">.dish h3{margin:0 0 5px}</p>
+<p class="p1">.price{color:#159947;font-weight:bold;font-size:19px}</p>
+<p class="p1">.add{margin-left:auto;background:#25D366;color:#fff;min-width:52px;font-size:24px}</p>
+<p class="p1">input,select,textarea{width:100%;padding:14px;border-radius:14px;border:2px solid #C9A227;margin:7px 0;font-size:16px}</p>
+<p class="p1">.big{width:100%;background:linear-gradient(#35e07a,#159947);color:#fff;font-size:19px;margin:8px 0;padding:16px}</p>
+<p class="p1">.gold{width:100%;background:linear-gradient(#E8C766,#C9A227);color:#021F15;padding:16px}</p>
+<p class="p1">.red{background:#e53935;color:#fff}</p>
+<p class="p1">.hidden{display:none}</p>
+<p class="p1">.cartItem{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.25)}</p>
+<p class="p1">.total{font-size:23px;font-weight:bold;color:#25D366;text-align:right}</p>
+<p class="p1">.adminDish{display:flex;align-items:center;gap:8px;background:#FFFBEB;color:#222;border-radius:14px;padding:10px;margin:8px 0}</p>
+<p class="p1">.adminDish b{flex:1}</p>
+<p class="p1">.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}</p>
+<p class="p1">.stats div{background:#021F15;border:2px solid #C9A227;border-radius:16px;padding:10px;font-weight:bold}</p>
+<p class="p1">.stats span{display:block;color:#25D366;font-size:21px}</p>
+<p class="p1">#question{font-size:23px;font-weight:bold;line-height:1.45;color:#FFE9A8;min-height:105px;display:flex;align-items:center;justify-content:center}</p>
+<p class="p1">.answer{width:100%;background:#FFFBEB;color:#222;border:3px solid #C9A227;padding:16px;margin:7px 0;font-size:18px;text-align:left}</p>
+<p class="p1">.answer.correct{background:#25D366;color:#fff}</p>
+<p class="p1">.answer.wrong{background:#e53935;color:#fff}</p>
+<p class="p1">.message{font-size:19px;font-weight:bold;min-height:52px;color:#FFE9A8}</p>
+<p class="p1">#progressBg{height:20px;background:#021F15;border-radius:20px;overflow:hidden}</p>
+<p class="p1">#progressBar{height:100%;width:0;background:linear-gradient(90deg,#25D366,#E8C766)}</p>
+<p class="p1">#gameCanvas{width:100%;max-width:500px;aspect-ratio:1;background:linear-gradient(#0B6B45,#043D27);border:3px solid #C9A227;border-radius:24px;touch-action:none}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="hero"&gt;</p>
+<p class="p1">&lt;h1&gt;ZAMZAM&lt;/h1&gt;</p>
+<p class="p1">&lt;div class="sub"&gt;ЧАЙХАНА&lt;/div&gt;</p>
+<p class="p1">&lt;p&gt;Меню • Столы • Доставка • Викторина • Игра&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="wrap"&gt;</p>
+<p class="p1">&lt;div class="tabs"&gt;</p>
+<p class="p1">&lt;button class="tab active" id="tabMenu" onclick="showPage('menu')"&gt;<span class="s1">🍽</span>&lt;br&gt;Меню&lt;/button&gt;</p>
+<p class="p1">&lt;button class="tab" id="tabCart" onclick="showPage('cart')"&gt;<span class="s1">🛒</span>&lt;br&gt;Корзина &lt;span id="cartCount"&gt;0&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1">&lt;button class="tab" id="tabQuiz" onclick="showPage('quiz')"&gt;<span class="s1">🧠</span>&lt;br&gt;Викторина&lt;/button&gt;</p>
+<p class="p1">&lt;button class="tab" id="tabGame" onclick="showPage('game')"&gt;<span class="s1">🎮</span>&lt;br&gt;Игра&lt;/button&gt;</p>
+<p class="p1">&lt;button class="tab" id="tabAdmin" onclick="showPage('admin')"&gt;<span class="s1">👨‍💼</span>&lt;br&gt;Админ&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="pageMenu"&gt;</p>
+<p class="p1">&lt;select id="category" onchange="renderMenu()"&gt;</p>
+<p class="p1">&lt;option value="Все"&gt;Все блюда&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;Первые блюда&lt;/option&gt;&lt;option&gt;Вторые блюда&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;Шашлык&lt;/option&gt;&lt;option&gt;Салаты&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;Напитки&lt;/option&gt;&lt;option&gt;Десерты&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p1">&lt;div id="menuList"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="pageCart" class="hidden"&gt;</p>
+<p class="p1">&lt;div class="card" style="text-align:left"&gt;</p>
+<p class="p1">&lt;h2&gt;<span class="s1">🛒</span> Твой заказ&lt;/h2&gt;</p>
+<p class="p1">&lt;div id="cartList"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;p class="total" id="total"&gt;Итого: 0 <span class="s2">₽</span>&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="card" style="text-align:left"&gt;</p>
+<p class="p1">&lt;h2&gt;Как получить заказ?&lt;/h2&gt;</p>
+<p class="p1">&lt;select id="orderType" onchange="changeOrderType()"&gt;</p>
+<p class="p1">&lt;option value="Стол"&gt;<span class="s1">🍽</span> Я за столом&lt;/option&gt;</p>
+<p class="p1">&lt;option value="Доставка"&gt;<span class="s1">🚗</span> Доставка&lt;/option&gt;</p>
+<p class="p1">&lt;option value="С собой"&gt;<span class="s1">🥡</span> С собой&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p1">&lt;div id="tableBox"&gt;</p>
+<p class="p1">&lt;select id="tableNumber"&gt;</p>
+<p class="p1">&lt;option&gt;Стол 1&lt;/option&gt;&lt;option&gt;Стол 2&lt;/option&gt;&lt;option&gt;Стол 3&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;Стол 4&lt;/option&gt;&lt;option&gt;Стол 5&lt;/option&gt;&lt;option&gt;Стол 6&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;Стол 7&lt;/option&gt;&lt;option&gt;Стол 8&lt;/option&gt;&lt;option&gt;Стол 9&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;Стол 10&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div id="deliveryBox" class="hidden"&gt;</p>
+<p class="p1">&lt;input id="address" placeholder="Адрес доставки"&gt;</p>
+<p class="p1">&lt;input id="phone" placeholder="Номер телефона"&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;input id="clientName" placeholder="Твоё имя"&gt;</p>
+<p class="p1">&lt;textarea id="comment" placeholder="Комментарий к заказу"&gt;&lt;/textarea&gt;</p>
+<p class="p1">&lt;button class="big" onclick="sendOrder()"&gt;<span class="s1">✅</span> ОТПРАВИТЬ ЗАКАЗ&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="pageQuiz" class="hidden"&gt;</p>
+<p class="p1">&lt;div class="card"&gt;</p>
+<p class="p1">&lt;h2&gt;<span class="s1">🧠</span> ВИКТОРИНА «КУХНЯ»&lt;/h2&gt;</p>
+<p class="p1">&lt;p&gt;Всего вопросов: &lt;b&gt;200&lt;/b&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;div class="stats"&gt;</p>
+<p class="p1">&lt;div&gt;Вопрос&lt;span id="qNumber"&gt;0 / 200&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;Правильно&lt;span id="qScore"&gt;0&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;Рекорд&lt;span id="qBest"&gt;0&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div id="progressBg"&gt;&lt;div id="progressBar"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;p id="question"&gt;Нажми СТАРТ и отвечай на вопросы про кухню&lt;/p&gt;</p>
+<p class="p1">&lt;div id="answers"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;p class="message" id="quizMessage"&gt;&lt;/p&gt;</p>
+<p class="p1">&lt;button class="big" id="quizStartBtn" onclick="startQuiz()"&gt;<span class="s3">▶</span> СТАРТ ВИКТОРИНЫ&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="pageGame" class="hidden"&gt;</p>
+<p class="p1">&lt;div class="card"&gt;</p>
+<p class="p1">&lt;h2&gt;<span class="s1">🎮</span> ИГРА ZAMZAM&lt;/h2&gt;</p>
+<p class="p1">&lt;p&gt;Двигай казан пальцем. Лови продукты, бомбу не лови!&lt;/p&gt;</p>
+<p class="p1">&lt;div class="stats"&gt;</p>
+<p class="p1">&lt;div&gt;Очки&lt;span id="gameScore"&gt;0&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;Время&lt;span id="gameTime"&gt;30&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div&gt;Рекорд&lt;span id="gameBest"&gt;0&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;canvas id="gameCanvas" width="500" height="500"&gt;&lt;/canvas&gt;</p>
+<p class="p1">&lt;p class="message" id="gameMessage"&gt;Нажми СТАРТ&lt;/p&gt;</p>
+<p class="p1">&lt;button class="big" onclick="startGame()"&gt;<span class="s3">▶</span> СТАРТ ИГРЫ&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="pageAdmin" class="hidden"&gt;</p>
+<p class="p1">&lt;div class="card" id="loginBox"&gt;</p>
+<p class="p1">&lt;h2&gt;<span class="s1">👨‍💼</span> Вход админа&lt;/h2&gt;</p>
+<p class="p1">&lt;input id="adminPassword" type="password" inputmode="numeric" placeholder="Пароль"&gt;</p>
+<p class="p1">&lt;button class="big" onclick="loginAdmin()"&gt;ВОЙТИ&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="card hidden" id="adminBox" style="text-align:left"&gt;</p>
+<p class="p1">&lt;h2&gt;<span class="s1">➕</span> Добавить блюдо&lt;/h2&gt;</p>
+<p class="p1">&lt;input id="newName" placeholder="Название"&gt;</p>
+<p class="p1">&lt;input id="newPrice" type="number" placeholder="Цена"&gt;</p>
+<p class="p1">&lt;select id="newCategory"&gt;</p>
+<p class="p1">&lt;option&gt;Первые блюда&lt;/option&gt;&lt;option selected&gt;Вторые блюда&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;Шашлык&lt;/option&gt;&lt;option&gt;Салаты&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;Напитки&lt;/option&gt;&lt;option&gt;Десерты&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p1">&lt;input id="newPhoto" placeholder="Ссылка на фото, можно пусто"&gt;</p>
+<p class="p1">&lt;textarea id="newDesc" placeholder="Описание"&gt;&lt;/textarea&gt;</p>
+<p class="p1">&lt;button class="big" onclick="addDish()"&gt;<span class="s1">➕</span> ДОБАВИТЬ В МЕНЮ&lt;/button&gt;</p>
+<p class="p1">&lt;h2&gt;<span class="s1">📋</span> Все блюда&lt;/h2&gt;</p>
+<p class="p1">&lt;div id="adminList"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;button class="gold" onclick="resetMenu()"&gt;<span class="s4">↻</span> Вернуть обычное меню&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">function dish(name,price,category,desc,photo){</p>
+<p class="p1">return{name:name,price:price,category:category,desc:desc,photo:photo};</p>
+<p class="p1">}</p>
+<p class="p1">var defaultMenu=[</p>
+<p class="p1">dish("Шурпа",350,"Первые блюда","Мясо, картофель, морковь","https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500"),</p>
+<p class="p1">dish("Лагман",420,"Первые блюда","Лапша, мясо, овощи","https://images.unsplash.com/photo-1555126634-323283e090fa?w=500"),</p>
+<p class="p1">dish("Мастава",320,"Первые блюда","Рис, мясо, овощи","https://images.unsplash.com/photo-1547592180-85f173990554?w=500"),</p>
+<p class="p1">dish("Плов",450,"Вторые блюда","Рис, мясо, морковь","https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500"),</p>
+<p class="p1">dish("Манты",400,"Вторые блюда","С мясом, 5 штук","https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=500"),</p>
+<p class="p1">dish("Самса",120,"Вторые блюда","С мясом, горячая","https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500"),</p>
+<p class="p1">dish("Шашлык из баранины",650,"Шашлык","С луком и соусом","https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500"),</p>
+<p class="p1">dish("Шашлык из курицы",450,"Шашлык","Нежный, с соусом","https://images.unsplash.com/photo-1594221708779-94832f4320d1?w=500"),</p>
+<p class="p1">dish("Люля-кебаб",550,"Шашлык","Из говядины","https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500"),</p>
+<p class="p1">dish("Салат Ачучук",250,"Салаты","Помидоры, лук, зелень","https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500"),</p>
+<p class="p1">dish("Салат Цезарь",450,"Салаты","Курица, сыр, соус","https://images.unsplash.com/photo-1546793665-c74683f339c1?w=500"),</p>
+<p class="p1">dish("Чайник чёрного чая",200,"Напитки","Горячий, ароматный","https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500"),</p>
+<p class="p1">dish("Чайник зелёного чая",200,"Напитки","С лимоном","https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=500"),</p>
+<p class="p1">dish("Чай с мятой",250,"Напитки","Мята, лимон","https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500"),</p>
+<p class="p1">dish("Компот",150,"Напитки","Домашний, 1 литр","https://images.unsplash.com/photo-1613478223719-2ab802602423?w=500"),</p>
+<p class="p1">dish("Лимонад",250,"Напитки","Лимон, мята, лёд","https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500"),</p>
+<p class="p1">dish("Мохито безалкогольный",300,"Напитки","Мята, лайм, лёд","https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=500"),</p>
+<p class="p1">dish("Кока-Кола",150,"Напитки","0,5 литра","https://images.unsplash.com/photo-1554866585-cd94860890b7?w=500"),</p>
+<p class="p1">dish("Фанта",150,"Напитки","0,5 литра","https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=500"),</p>
+<p class="p1">dish("Спрайт",150,"Напитки","0,5 литра","https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=500"),</p>
+<p class="p1">dish("Вода",80,"Напитки","0,5 литра","https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=500"),</p>
+<p class="p1">dish("Сок апельсиновый",200,"Напитки","1 литр","https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"),</p>
+<p class="p1">dish("Кофе",200,"Напитки","Горячий","https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500"),</p>
+<p class="p1">dish("Айран",150,"Напитки","Холодный","https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500"),</p>
+<p class="p1">dish("Пахлава",250,"Десерты","С орехами и мёдом","https://images.unsplash.com/photo-1519676867240-f03562e64548?w=500"),</p>
+<p class="p1">dish("Чак-чак",200,"Десерты","С мёдом","https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500"),</p>
+<p class="p1">dish("Медовик",300,"Десерты","Нежный торт","https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=500"),</p>
+<p class="p1">dish("Наполеон",300,"Десерты","Слоёный торт","https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500"),</p>
+<p class="p1">dish("Чизкейк",350,"Десерты","С ягодами","https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500"),</p>
+<p class="p1">dish("Тирамису",350,"Десерты","Итальянский десерт","https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500"),</p>
+<p class="p1">dish("Мороженое",200,"Десерты","Ванильное или шоколадное","https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500"),</p>
+<p class="p1">dish("Фруктовая тарелка",500,"Десерты","Свежие фрукты","https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=500"),</p>
+<p class="p1">dish("Арбуз",250,"Десерты","Сладкий, холодный","https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500"),</p>
+<p class="p1">dish("Дыня",250,"Десерты","Сладкая, холодная","https://images.unsplash.com/photo-1571575173700-afb9492e6a50?w=500"),</p>
+<p class="p1">dish("Шоколадный торт",320,"Десерты","С шоколадным кремом","https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500")</p>
+<p class="p1">];</p>
+<p class="p1">var menu=JSON.parse(localStorage.getItem("zamzamAllMenu")||"null")||defaultMenu;</p>
+<p class="p1">var cart=[],isAdmin=false;</p>
+<p class="p1">function fmt(n){return n.toLocaleString("ru-RU")+" <span class="s2">₽</span>";}</p>
+<p class="p1">function saveMenu(){localStorage.setItem("zamzamAllMenu",JSON.stringify(menu));}</p>
+<p class="p1">function cap(s){return s[0].toUpperCase()+s.slice(1);}</p>
+<p class="p1">function showPage(page){</p>
+<p class="p1">["menu","cart","quiz","game","admin"].forEach(function(p){</p>
+<p class="p1">document.getElementById("page"+cap(p)).classList.toggle("hidden",p!=page);</p>
+<p class="p1">document.getElementById("tab"+cap(p)).classList.toggle("active",p==page);</p>
+<p class="p1">});</p>
+<p class="p1">renderMenu();renderCart();renderAdmin();drawGame();</p>
+<p class="p1">}</p>
+<p class="p1">function renderMenu(){</p>
+<p class="p1">var cat=document.getElementById("category").value,html="";</p>
+<p class="p1">menu.forEach(function(d,i){</p>
+<p class="p1">if(cat!="Все"&amp;&amp;d.category!=cat)return;</p>
+<p class="p1">html+='&lt;div class="dish"&gt;&lt;img src="'+(d.photo||"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500")+'"&gt;'+</p>
+<p class="p1">'&lt;div&gt;&lt;h3&gt;'+d.name+'&lt;/h3&gt;&lt;div&gt;'+d.desc+'&lt;/div&gt;&lt;div class="price"&gt;'+fmt(d.price)+'&lt;/div&gt;&lt;/div&gt;'+</p>
+<p class="p1">'&lt;button class="add" onclick="addToCart('+i+')"&gt;+&lt;/button&gt;&lt;/div&gt;';</p>
+<p class="p1">});</p>
+<p class="p1">document.getElementById("menuList").innerHTML=html||"&lt;p&gt;Нет блюд&lt;/p&gt;";</p>
+<p class="p1">}</p>
+<p class="p1">function addToCart(i){cart.push(menu[i]);renderCart();alert(menu[i].name+" добавлен");}</p>
+<p class="p1">function renderCart(){</p>
+<p class="p1">document.getElementById("cartCount").textContent=cart.length;</p>
+<p class="p1">var html="",total=0;</p>
+<p class="p1">cart.forEach(function(d,i){</p>
+<p class="p1">total+=d.price;</p>
+<p class="p1">html+='&lt;div class="cartItem"&gt;&lt;span&gt;'+d.name+'&lt;/span&gt;&lt;b&gt;'+fmt(d.price)+'&lt;/b&gt;&lt;button class="red" onclick="removeFromCart('+i+')"&gt;<span class="s5">✕</span>&lt;/button&gt;&lt;/div&gt;';</p>
+<p class="p1">});</p>
+<p class="p1">document.getElementById("cartList").innerHTML=html||"&lt;p&gt;Корзина пустая&lt;/p&gt;";</p>
+<p class="p1">document.getElementById("total").textContent="Итого: "+fmt(total);</p>
+<p class="p1">}</p>
+<p class="p1">function removeFromCart(i){cart.splice(i,1);renderCart();}</p>
+<p class="p1">function changeOrderType(){</p>
+<p class="p1">var t=document.getElementById("orderType").value;</p>
+<p class="p1">document.getElementById("tableBox").classList.toggle("hidden",t!="Стол");</p>
+<p class="p1">document.getElementById("deliveryBox").classList.toggle("hidden",t!="Доставка");</p>
+<p class="p1">}</p>
+<p class="p1">function sendOrder(){</p>
+<p class="p1">if(!cart.length){alert("Корзина пустая");return;}</p>
+<p class="p1">var type=document.getElementById("orderType").value;</p>
+<p class="p1">var place=type=="Стол"?document.getElementById("tableNumber").value:</p>
+<p class="p1">type=="Доставка"?document.getElementById("address").value:"С собой";</p>
+<p class="p1">var total=cart.reduce(function(s,d){return s+d.price;},0);</p>
+<p class="p1">var text="НОВЫЙ ЗАКАЗ ZAMZAM%0AТип: "+type+"%0AМесто: "+place+</p>
+<p class="p1">"%0AИмя: "+document.getElementById("clientName").value+</p>
+<p class="p1">"%0AТелефон: "+document.getElementById("phone").value+"%0A%0A"+</p>
+<p class="p1">cart.map(function(d){return d.name+" - "+d.price+" <span class="s2">₽</span>";}).join("%0A")+</p>
+<p class="p1">"%0A%0AИтого: "+total+" <span class="s2">₽</span>%0AКомментарий: "+document.getElementById("comment").value;</p>
+<p class="p1">window.open("https://wa.me/79990000000?text="+text,"_blank");</p>
+<p class="p1">cart=[];renderCart();</p>
+<p class="p1">}</p>
+<p class="p1">function loginAdmin(){</p>
+<p class="p1">if(document.getElementById("adminPassword").value!="0220"){alert("Неправильный пароль");return;}</p>
+<p class="p1">isAdmin=true;</p>
+<p class="p1">document.getElementById("loginBox").classList.add("hidden");</p>
+<p class="p1">document.getElementById("adminBox").classList.remove("hidden");</p>
+<p class="p1">renderAdmin();</p>
+<p class="p1">}</p>
+<p class="p1">function addDish(){</p>
+<p class="p1">var name=document.getElementById("newName").value.trim();</p>
+<p class="p1">var price=Number(document.getElementById("newPrice").value);</p>
+<p class="p1">if(!name||!price){alert("Напиши название и цену");return;}</p>
+<p class="p1">menu.push(dish(name,price,document.getElementById("newCategory").value,</p>
+<p class="p1">document.getElementById("newDesc").value,document.getElementById("newPhoto").value));</p>
+<p class="p1">saveMenu();renderMenu();renderAdmin();</p>
+<p class="p1">alert("<span class="s1">✅</span> "+name+" добавлен! Меню обновлено");</p>
+<p class="p1">}</p>
+<p class="p1">function deleteDish(i){</p>
+<p class="p1">if(!confirm("Удалить "+menu[i].name+"?"))return;</p>
+<p class="p1">menu.splice(i,1);saveMenu();renderMenu();renderAdmin();</p>
+<p class="p1">}</p>
+<p class="p1">function renderAdmin(){</p>
+<p class="p1">if(!isAdmin)return;</p>
+<p class="p1">var html="";</p>
+<p class="p1">menu.forEach(function(d,i){</p>
+<p class="p1">html+='&lt;div class="adminDish"&gt;&lt;b&gt;'+d.name+'&lt;/b&gt;&lt;span&gt;'+fmt(d.price)+'&lt;/span&gt;&lt;button class="red" onclick="deleteDish('+i+')"&gt;Удалить&lt;/button&gt;&lt;/div&gt;';</p>
+<p class="p1">});</p>
+<p class="p1">document.getElementById("adminList").innerHTML=html;</p>
+<p class="p1">}</p>
+<p class="p1">function resetMenu(){</p>
+<p class="p1">menu=JSON.parse(JSON.stringify(defaultMenu));</p>
+<p class="p1">saveMenu();renderMenu();renderAdmin();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ВИКТОРИНА 200 */</p>
+<p class="p1">var quizData=[</p>
+<p class="p1">["Плов","Узбекистан","Рис","Второе блюдо","В казане"],["Шурпа","Узбекистан","Мясо","Суп","Варят"],</p>
+<p class="p1">["Лагман","Узбекистан","Лапша","Суп","Варят"],["Манты","Узбекистан","Тесто и мясо","Второе блюдо","На пару"],</p>
+<p class="p1">["Самса","Узбекистан","Тесто","Выпечка","В тандыре"],["Шашлык","Кавказ","Мясо","Второе блюдо","На углях"],</p>
+<p class="p1">["Люля-кебаб","Кавказ","Фарш","Второе блюдо","На углях"],["Хинкали","Грузия","Тесто и мясо","Второе блюдо","Варят"],</p>
+<p class="p1">["Хачапури","Грузия","Сыр","Выпечка","В печи"],["Борщ","Украина","Свёкла","Суп","Варят"],</p>
+<p class="p1">["Вареники","Украина","Тесто","Второе блюдо","Варят"],["Пельмени","Россия","Тесто и мясо","Второе блюдо","Варят"],</p>
+<p class="p1">["Блины","Россия","Тесто","Выпечка","На сковороде"],["Оливье","Россия","Картофель","Салат","Режут и смешивают"],</p>
+<p class="p1">["Цезарь","Мексика","Курица и салат","Салат","Режут и смешивают"],["Пицца","Италия","Тесто и сыр","Выпечка","В печи"],</p>
+<p class="p1">["Паста","Италия","Макароны","Второе блюдо","Варят"],["Тирамису","Италия","Сыр маскарпоне","Десерт","Не пекут"],</p>
+<p class="p1">["Суши","Япония","Рис и рыба","Второе блюдо","Не варят"],["Рамен","Япония","Лапша","Суп","Варят"],</p>
+<p class="p1">["Том-ям","Таиланд","Креветки","Суп","Варят"],["Пад-тай","Таиланд","Рисовая лапша","Второе блюдо","Жарят"],</p>
+<p class="p1">["Кебаб","Турция","Мясо","Второе блюдо","На углях"],["Пахлава","Турция","Орехи и мёд","Десерт","В печи"],</p>
+<p class="p1">["Хумус","Ливан","Нут","Закуска","Взбивают"],["Фалафель","Ливан","Нут","Закуска","Жарят"],</p>
+<p class="p1">["Бургер","США","Котлета","Фастфуд","Жарят"],["Хот-дог","США","Сосиска","Фастфуд","Варят или жарят"],</p>
+<p class="p1">["Тако","Мексика","Тортилья","Фастфуд","Жарят начинку"],["Буррито","Мексика","Тортилья и рис","Фастфуд","Заворачивают"],</p>
+<p class="p1">["Круассан","Франция","Слоёное тесто","Выпечка","В печи"],["Рататуй","Франция","Овощи","Второе блюдо","Тушат"],</p>
+<p class="p1">["Паэлья","Испания","Рис и морепродукты","Второе блюдо","В большой сковороде"],["Гаспачо","Испания","Помидоры","Холодный суп","Не варят"],</p>
+<p class="p1">["Гуляш","Венгрия","Мясо","Второе блюдо","Тушат"],["Шницель","Австрия","Мясо","Второе блюдо","Жарят"],</p>
+<p class="p1">["Фондю","Швейцария","Сыр","Закуска","Плавит сыр"],["Кимчи","Корея","Капуста","Закуска","Квасят"],</p>
+<p class="p1">["Бибимбап","Корея","Рис и овощи","Второе блюдо","Смешивают"],["Дим-сам","Китай","Тесто","Закуска","На пару"],</p>
+<p class="p1">["Утка по-пекински","Китай","Утка","Второе блюдо","Запекают"],["Карри","Индия","Специи","Второе блюдо","Тушат"],</p>
+<p class="p1">["Наан","Индия","Тесто","Хлеб","В тандыре"],["Бешбармак","Казахстан","Мясо и тесто","Второе блюдо","Варят"],</p>
+<p class="p1">["Куырдак","Казахстан","Мясо и картофель","Второе блюдо","Жарят"],["Ашлямфу","Кыргызстан","Лапша","Холодное блюдо","Не варят"],</p>
+<p class="p1">["Чак-чак","Татарстан","Тесто и мёд","Десерт","Жарят"],["Медовик","Россия","Мёд","Десерт","В печи"],</p>
+<p class="p1">["Наполеон","Франция","Слоёное тесто","Десерт","В печи"],["Чизкейк","США","Сыр","Десерт","В печи"]</p>
+<p class="p1">];</p>
+<p class="p1">function shuffle(a){</p>
+<p class="p1">for(var i=a.length-1;i&gt;0;i--){</p>
+<p class="p1">var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;</p>
+<p class="p1">}</p>
+<p class="p1">return a;</p>
+<p class="p1">}</p>
+<p class="p1">function makeOptions(correct,column){</p>
+<p class="p1">var options=[correct];</p>
+<p class="p1">var values=shuffle(quizData.map(function(x){return x[column];}));</p>
+<p class="p1">for(var i=0;i&lt;values.length&amp;&amp;options.length&lt;4;i++){</p>
+<p class="p1">if(options.indexOf(values[i])==-1)options.push(values[i]);</p>
+<p class="p1">}</p>
+<p class="p1">return shuffle(options);</p>
+<p class="p1">}</p>
+<p class="p1">function buildQuestions(){</p>
+<p class="p1">var questions=[];</p>
+<p class="p1">quizData.forEach(function(item){</p>
+<p class="p1">questions.push({q:"Из какой страны или кухни блюдо «"+item[0]+"»?",a:item[1],options:makeOptions(item[1],1)});</p>
+<p class="p1">questions.push({q:"Какой главный продукт в блюде «"+item[0]+"»?",a:item[2],options:makeOptions(item[2],2)});</p>
+<p class="p1">questions.push({q:"«"+item[0]+"» — это что?",a:item[3],options:makeOptions(item[3],3)});</p>
+<p class="p1">questions.push({q:"Как готовят «"+item[0]+"»?",a:item[4],options:makeOptions(item[4],4)});</p>
+<p class="p1">});</p>
+<p class="p1">return shuffle(questions);</p>
+<p class="p1">}</p>
+<p class="p1">var quizQuestions=[],quizIndex=0,quizScore=0,quizAnswered=false;</p>
+<p class="p1">var quizBest=localStorage.getItem("zamzamQuizBest")||0;</p>
+<p class="p1">document.getElementById("qBest").textContent=quizBest;</p>
+<p class="p1">function startQuiz(){</p>
+<p class="p1">quizQuestions=buildQuestions();quizIndex=0;quizScore=0;</p>
+<p class="p1">document.getElementById("quizStartBtn").textContent="<span class="s4">↻</span> НАЧАТЬ ЗАНОВО";</p>
+<p class="p1">showQuestion();</p>
+<p class="p1">}</p>
+<p class="p1">function showQuestion(){</p>
+<p class="p1">quizAnswered=false;</p>
+<p class="p1">var item=quizQuestions[quizIndex];</p>
+<p class="p1">document.getElementById("qNumber").textContent=(quizIndex+1)+" / 200";</p>
+<p class="p1">document.getElementById("qScore").textContent=quizScore;</p>
+<p class="p1">document.getElementById("progressBar").style.width=((quizIndex+1)/200*100)+"%";</p>
+<p class="p1">document.getElementById("question").textContent=item.q;</p>
+<p class="p1">document.getElementById("quizMessage").textContent="";</p>
+<p class="p1">document.getElementById("answers").innerHTML=item.options.map(function(option){</p>
+<p class="p1">return '&lt;button class="answer" onclick="answerQuiz(this,\''+option+'\')"&gt;'+option+'&lt;/button&gt;';</p>
+<p class="p1">}).join("");</p>
+<p class="p1">}</p>
+<p class="p1">function answerQuiz(btn,answer){</p>
+<p class="p1">if(quizAnswered)return;</p>
+<p class="p1">quizAnswered=true;</p>
+<p class="p1">var item=quizQuestions[quizIndex];</p>
+<p class="p1">document.querySelectorAll(".answer").forEach(function(b){</p>
+<p class="p1">b.disabled=true;</p>
+<p class="p1">if(b.textContent==item.a)b.classList.add("correct");</p>
+<p class="p1">});</p>
+<p class="p1">if(answer==item.a){</p>
+<p class="p1">quizScore++;</p>
+<p class="p1">document.getElementById("quizMessage").textContent="<span class="s1">✅</span> Правильно! Молодец!";</p>
+<p class="p1">}else{</p>
+<p class="p1">btn.classList.add("wrong");</p>
+<p class="p1">document.getElementById("quizMessage").textContent="<span class="s1">❌</span> Неправильно. Правильный ответ: "+item.a;</p>
+<p class="p1">}</p>
+<p class="p1">document.getElementById("qScore").textContent=quizScore;</p>
+<p class="p1">setTimeout(function(){</p>
+<p class="p1">quizIndex++;</p>
+<p class="p1">if(quizIndex&gt;=200)finishQuiz();else showQuestion();</p>
+<p class="p1">},1500);</p>
+<p class="p1">}</p>
+<p class="p1">function finishQuiz(){</p>
+<p class="p1">if(quizScore&gt;quizBest){quizBest=quizScore;localStorage.setItem("zamzamQuizBest",quizBest);}</p>
+<p class="p1">document.getElementById("qBest").textContent=quizBest;</p>
+<p class="p1">document.getElementById("question").textContent="<span class="s1">🏆</span> Викторина окончена!";</p>
+<p class="p1">document.getElementById("answers").innerHTML="";</p>
+<p class="p1">var rank=quizScore&gt;=170?"Ты шеф-повар ZAMZAM!":quizScore&gt;=120?"Ты настоящий повар!":</p>
+<p class="p1">quizScore&gt;=70?"Ты хорошо знаешь кухню!":"Тренируйся, брат!";</p>
+<p class="p1">document.getElementById("quizMessage").textContent="Правильных ответов: "+quizScore+" из 200. "+rank;</p>
+<p class="p1">document.getElementById("quizStartBtn").textContent="<span class="s3">▶</span> ИГРАТЬ ЕЩЁ";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ИГРА */</p>
+<p class="p1">var canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d");</p>
+<p class="p1">var basketX=250,items=[],gameScore=0,gameTime=30,playing=false;</p>
+<p class="p1">var gameTimer=null,spawnTimer=null,moveTimer=null;</p>
+<p class="p1">var gameBest=localStorage.getItem("zamzamGameBest")||0;</p>
+<p class="p1">document.getElementById("gameBest").textContent=gameBest;</p>
+<p class="p1">var foods=["<span class="s1">🥩</span>","<span class="s1">🥕</span>","<span class="s1">🧅</span>","<span class="s1">🍋</span>","<span class="s1">🍅</span>","<span class="s1">🥔</span>","<span class="s1">🧄</span>","<span class="s1">🍚</span>"];</p>
+<p class="p1">function startGame(){</p>
+<p class="p1">items=[];gameScore=0;gameTime=30;playing=true;basketX=250;</p>
+<p class="p1">document.getElementById("gameMessage").textContent="Лови продукты в казан!";</p>
+<p class="p1">clearInterval(gameTimer);clearInterval(spawnTimer);clearInterval(moveTimer);</p>
+<p class="p1">spawnTimer=setInterval(spawnItem,650);</p>
+<p class="p1">moveTimer=setInterval(stepGame,30);</p>
+<p class="p1">gameTimer=setInterval(function(){</p>
+<p class="p1">gameTime--;updateGame();</p>
+<p class="p1">if(gameTime&lt;=0)endGame();</p>
+<p class="p1">},1000);</p>
+<p class="p1">updateGame();drawGame();</p>
+<p class="p1">}</p>
+<p class="p1">function spawnItem(){</p>
+<p class="p1">if(!playing)return;</p>
+<p class="p1">var bomb=Math.random()&lt;0.18;</p>
+<p class="p1">items.push({x:35+Math.random()*430,y:-35,speed:4+Math.random()*4,</p>
+<p class="p1">icon:bomb?"<span class="s1">💣</span>":foods[Math.floor(Math.random()*foods.length)],bomb:bomb});</p>
+<p class="p1">}</p>
+<p class="p1">function stepGame(){</p>
+<p class="p1">if(!playing)return;</p>
+<p class="p1">items.forEach(function(it){it.y+=it.speed;});</p>
+<p class="p1">items=items.filter(function(it){</p>
+<p class="p1">if(it.y&gt;425&amp;&amp;it.y&lt;485&amp;&amp;Math.abs(it.x-basketX)&lt;62){</p>
+<p class="p1">if(it.bomb){</p>
+<p class="p1">gameScore=Math.max(0,gameScore-100);</p>
+<p class="p1">document.getElementById("gameMessage").textContent="<span class="s1">💥</span> Бомба! Минус 100";</p>
+<p class="p1">}else{</p>
+<p class="p1">gameScore+=100;</p>
+<p class="p1">document.getElementById("gameMessage").textContent="Поймал! +100";</p>
+<p class="p1">}</p>
+<p class="p1">updateGame();return false;</p>
+<p class="p1">}</p>
+<p class="p1">return it.y&lt;540;</p>
+<p class="p1">});</p>
+<p class="p1">drawGame();</p>
+<p class="p1">}</p>
+<p class="p1">function drawGame(){</p>
+<p class="p1">ctx.clearRect(0,0,500,500);</p>
+<p class="p1">ctx.textAlign="center";ctx.font="42px Arial";</p>
+<p class="p1">ctx.fillText("<span class="s1">👨‍🍳</span>",55,58);ctx.fillText("<span class="s1">🍵</span>",445,58);</p>
+<p class="p1">items.forEach(function(it){ctx.font="52px Arial";ctx.fillText(it.icon,it.x,it.y);});</p>
+<p class="p1">ctx.font="82px Arial";ctx.fillText("<span class="s1">🍲</span>",basketX,478);</p>
+<p class="p1">}</p>
+<p class="p1">function moveBasket(e){</p>
+<p class="p1">var rect=canvas.getBoundingClientRect();</p>
+<p class="p1">var x=e.touches?e.touches[0].clientX:e.clientX;</p>
+<p class="p1">basketX=Math.max(45,Math.min(455,(x-rect.left)*500/rect.width));</p>
+<p class="p1">drawGame();</p>
+<p class="p1">}</p>
+<p class="p1">canvas.addEventListener("touchmove",function(e){e.preventDefault();moveBasket(e);},{passive:false});</p>
+<p class="p1">canvas.addEventListener("touchstart",function(e){e.preventDefault();moveBasket(e);},{passive:false});</p>
+<p class="p1">canvas.addEventListener("mousemove",moveBasket);</p>
+<p class="p1">function updateGame(){</p>
+<p class="p1">document.getElementById("gameScore").textContent=gameScore;</p>
+<p class="p1">document.getElementById("gameTime").textContent=gameTime;</p>
+<p class="p1">document.getElementById("gameBest").textContent=gameBest;</p>
+<p class="p1">}</p>
+<p class="p1">function endGame(){</p>
+<p class="p1">playing=false;</p>
+<p class="p1">clearInterval(gameTimer);clearInterval(spawnTimer);clearInterval(moveTimer);</p>
+<p class="p1">if(gameScore&gt;gameBest){gameBest=gameScore;localStorage.setItem("zamzamGameBest",gameBest);}</p>
+<p class="p1">var rank=gameScore&gt;=1500?"<span class="s1">🏆</span> Ты шеф-повар ZAMZAM!":gameScore&gt;=800?"Ты настоящий повар!":</p>
+<p class="p1">gameScore&gt;=300?"Хорошая игра!":"Тренируйся, брат!";</p>
+<p class="p1">document.getElementById("gameMessage").textContent="Игра окончена! Очки: "+gameScore+". "+rank;</p>
+<p class="p1">updateGame();drawGame();</p>
+<p class="p1">}</p>
+<p class="p1">renderMenu();renderCart();drawGame();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
